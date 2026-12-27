@@ -1,0 +1,17 @@
+.venv
+china_data_all
+
+# file tạm / sinh lại được
+work/
+4.2.0
+__pycache__/
+*.pyc
+output/weekly_wqi.csv
+output/weekly_wqi.parquet/
+
+# LaTeX build
+prototype/*.aux
+prototype/*.log
+prototype/*.out
+prototype/*.toc
+prototype/*.synctex.gz
