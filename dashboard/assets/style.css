@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.root.light { --page:#f5f6f8; --surface:#ffffff; --text:#191919; --text2:#666666; --line:#e6e7ea; --accent:#257de0; --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08); }
+.root.dark  { --page:#141414; --surface:#1f1f1f; --text:#efefef; --text2:#9c9c9c; --line:#2e2e2e; --accent:#338ced; --shadow:none; color-scheme:dark; }
+
+html, body { margin:0; }
+.root { min-height:100vh; background:var(--page); color:var(--text); font-family:Inter,'Segoe UI',Arial,sans-serif; padding:0 28px 24px; transition:background .2s; }
+
+.hdr { display:flex; justify-content:space-between; align-items:center; padding:22px 0 14px; }
+.hdr h1 { font-size:24px; font-weight:700; margin:0; letter-spacing:-.01em; }
+.hdr p { margin:4px 0 0; color:var(--text2); font-size:13px; }
+.hdr-right { display:flex; gap:14px; align-items:center; }
+.who { color:var(--text2); font-size:13px; }
+.theme-btn { background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 12px; font:inherit; font-size:13px; cursor:pointer; }
+.theme-btn:hover { border-color:var(--accent); }
+
+.controls { display:flex; gap:20px; align-items:flex-end; flex-wrap:wrap; background:var(--surface); border:1px solid var(--line);
+            border-radius:12px; padding:14px 18px; box-shadow:var(--shadow); margin-bottom:14px; position:sticky; top:0; z-index:20; }
+.controls.inner { position:static; }
+.ctl label { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--text2); margin-bottom:6px; }
+.ctl-site { min-width:320px; flex:1; }
+.ctl-yr { min-width:340px; flex:1.2; }
+
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.seg label { margin:0 !important; padding:7px 14px; font-size:13px; cursor:pointer; border-right:1px solid var(--line); text-transform:none; letter-spacing:0; color:var(--text); font-weight:500; }
+.seg label:last-child { border-right:0; }
+.seg input { display:none; }
+.seg label:has(input:checked) { background:var(--accent); color:#fff; }
+
+.tabs { border-bottom:1px solid var(--line) !important; margin-bottom:14px; }
+.tab { background:transparent !important; border:none !important; color:var(--text2) !important; font-weight:500; padding:10px 18px !important; font-size:14px; }
+.tab-on { background:transparent !important; border:none !important; border-bottom:2px solid var(--accent) !important; color:var(--text) !important; font-weight:600; padding:10px 18px !important; font-size:14px; }
+
+.kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:14px; }
+.kpi { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:var(--shadow); }
+.kpi-label { font-size:12px; color:var(--text2); font-weight:500; }
+.kpi-value { font-size:28px; font-weight:700; margin:4px 0 2px; letter-spacing:-.02em; }
+.kpi-sub { font-size:12px; color:var(--text2); }
+
+.grid { display:grid; grid-template-columns:repeat(12,1fr); gap:14px; margin-bottom:14px; }
+.span-5 { grid-column:span 5; } .span-6 { grid-column:span 6; } .span-7 { grid-column:span 7; } .span-12 { grid-column:span 12; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px 8px; box-shadow:var(--shadow); min-width:0; }
+.card-head { display:flex; flex-direction:column; margin-bottom:4px; }
+.card-head h3 { margin:0; font-size:15px; font-weight:600; }
+.sub { color:var(--text2); font-size:12px; margin-top:2px; }
+
+.class-legend { display:flex; flex-wrap:wrap; gap:14px; padding:8px 2px 4px; font-size:12px; color:var(--text2); }
+.class-legend .lg, .badge { display:inline-flex; align-items:center; gap:6px; }
+.class-legend i, .badge i { width:12px; height:12px; border-radius:3px; display:inline-block; }
+
+.site-header { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; background:var(--surface);
+               border:1px solid var(--line); border-radius:12px; padding:14px 18px; box-shadow:var(--shadow); margin-bottom:14px; }
+.site-header h2 { margin:0; font-size:20px; }
+.chips { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.chip { border:1px solid var(--line); border-radius:8px; padding:5px 10px; font-size:12px; display:flex; flex-direction:column; }
+.chip span { color:var(--text2); font-size:11px; } .chip b { font-size:14px; }
+.badge { font-weight:600; font-size:13px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; }
+.empty { color:var(--text2); }
+
+footer { color:var(--text2); font-size:12px; padding:8px 2px; }
+
+/* Dropdown & slider theo theme */
+.root.dark .Select-control, .root.dark .Select-menu-outer { background:var(--surface) !important; color:var(--text) !important; border-color:var(--line) !important; }
+.root.dark .Select-value-label, .root.dark .Select-placeholder { color:var(--text) !important; }
+.root.dark .VirtualizedSelectOption { background:var(--surface); color:var(--text); }
+.root.dark .VirtualizedSelectFocusedOption { background:#2a2a2a; }
+.rc-slider-track, .dash-slider-range { background:var(--accent) !important; }
+.rc-slider-handle, .dash-slider-thumb { border-color:var(--accent) !important; background:var(--accent) !important; }
+.dash-slider-track { background:var(--line) !important; }
+.rc-slider-mark-text, .dash-slider-mark { color:var(--text2) !important; }
+.root.dark input { background:var(--surface); color:var(--text); border-color:var(--line); }
+
+@media (max-width:1100px) { .kpis { grid-template-columns:repeat(2,1fr); } .span-5,.span-6,.span-7 { grid-column:span 12; } }
+
+/* Dash 4 dropdown theo theme */
+.root.dark .dash-dropdown, .root.dark .dash-dropdown-trigger, .root.dark .dash-dropdown-content,
+.root.dark .dash-dropdown-search, .root.dark .dash-dropdown-options { background:var(--surface) !important; color:var(--text) !important; border-color:var(--line) !important; }
+.root.dark .dash-dropdown-value, .root.dark .dash-dropdown-value-item, .root.dark .dash-dropdown-option { color:var(--text) !important; }
+.root.dark .dash-dropdown-option:hover { background:#2a2a2a !important; }
+.root.dark .dash-dropdown-value-count { background:#2a2a2a !important; color:var(--text2) !important; }
