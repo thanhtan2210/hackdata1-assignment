@@ -1,0 +1,7 @@
+config,cold_s,warm_s,speedup_vs_default
+"1 core, 200 partitions (mặc định)",49.39,28.3,1.0
+"2 cores, 200 partitions",23.04,20.06,1.41
+"all cores, 200 partitions",19.88,20.57,1.38
+"all cores, 8 partitions",18.78,14.18,2.0
+"all cores, 4 partitions",14.22,16.6,1.7
+"all cores, 8 part., 8g + cache",13.18,11.3,2.5
