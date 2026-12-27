@@ -5,6 +5,24 @@ Group 14 · Phan Thanh Tấn (2213076) · Advisor: Đinh Phúc Hưng.
 
 The project builds a PySpark ETL pipeline over surface-water monitoring data from 149 stations in China (2007–2018). It computes a **Water Quality Index (WQI)** using the VN_WQI structure (Vietnamese Decision 1460/QĐ-TCMT), forecasts next-week **pH, COD (CODMn) and WQI** with machine-learning and deep-learning models, and presents the results in a Dash dashboard.
 
+## Dashboard demo
+
+[![Dashboard demo — click to open the full video](demo/dashboard_demo.gif)](demo/dashboard_demo.mp4)
+
+*The preview runs at 3× speed. Click it, or open [`demo/dashboard_demo.mp4`](demo/dashboard_demo.mp4), for the full 1 min 23 s recording.*
+
+The video walks through all five tabs:
+
+| Tab | What it shows |
+| --- | --- |
+| Overview | KPIs, station map coloured by WQI class, pollution drivers, WQI trend and class mix by year |
+| Station detail | Time series of the four indicators, seasonality and class distribution for one station |
+| Compare | Station ranking, WQI trend per station and a year × month heatmap |
+| Forecast models | Test RMSE of every model, Actual vs. Predicted for a station, results table and overall fit |
+| Spark & validation | Spark configuration benchmark, sliding-window study and time-based cross-validation |
+
+It ends by switching to the dark theme. To record the video again, start the dashboard, then run `pip install playwright imageio-ffmpeg`, `playwright install ffmpeg` and `python demo/record_demo.py` (the script drives the installed Microsoft Edge).
+
 ## Key results (test set, from 2016-05-01)
 
 | Target | Best model | RMSE | R² | vs. Persistence |
@@ -63,10 +81,6 @@ Data: put the CSV files (e.g. `weekly_land.csv`) in `china_data_all/`. On Google
 - **WQI:** `WQI = q_pH/100 × mean(q_DO, q_CODMn, q_NH4)`, grouped into 6 classes from Excellent (≥ 91) to Severely polluted (< 10).
 - **Models:** Persistence (baseline), Random Forest and GBT (Spark MLlib, grid search on validation), XGBoost (early stopping), and multi-output LSTM/GRU/BiLSTM. The 69 features include lags, rolling statistics, seasonality and station coordinates.
 - **Validation:** time-based split (train < 2015-03-22 ≤ validation < 2016-05-01 ≤ test), expanding-window cross-validation, and Actual vs. Predicted plots.
-
-## Demo
-
-A screen recording of the dashboard (1 min 23 s) is in [`demo/dashboard_demo.mp4`](demo/dashboard_demo.mp4). To record it again, start the dashboard, then run `pip install playwright imageio-ffmpeg`, `playwright install ffmpeg` and `python demo/record_demo.py` (it drives the installed Microsoft Edge).
 
 ## License
 
