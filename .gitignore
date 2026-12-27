@@ -16,3 +16,4 @@ prototype/*.out
 prototype/*.toc
 prototype/*.synctex.gz
 output/results_win12.pkl
+demo/_raw/

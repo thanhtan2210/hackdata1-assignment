@@ -448,4 +448,4 @@ def fig_cv(t):
     return style(fig, t, 320).update_layout(barmode='group', bargap=0.3, bargroupgap=0.08)
 
 if __name__ == '__main__':
-    app.run(debug=False, port=int(os.environ.get('PORT', 8060)))
+    app.run(debug=False, port=int(os.environ.get('PORT', 8060)), threaded=False)  # callback song song làm segfault trên Windows

@@ -1,41 +1,42 @@
-# HackData 1 — Phân tích và dự báo chỉ số chất lượng nước với PySpark
+# HackData 1 — Water Quality Analysis and Forecasting with PySpark
 
-Bài tập lớn môn **Big Data (CO3138)**, Trường Đại học Bách khoa – ĐHQG TP.HCM.
-Nhóm 14 · Phan Thanh Tấn (2213076) · GVHD: Đinh Phúc Hưng.
+Course project for **Big Data (CO3138)**, Ho Chi Minh City University of Technology (HCMUT – VNU-HCM).
+Group 14 · Phan Thanh Tấn (2213076) · Advisor: Đinh Phúc Hưng.
 
-Dự án xây dựng pipeline ETL bằng PySpark trên dữ liệu quan trắc nước mặt của 149 trạm (Trung Quốc, 2007–2018), tính chỉ số **WQI** theo cấu trúc VN_WQI (QĐ 1460/QĐ-TCMT), dự báo **pH, COD (CODMn) và WQI** tuần kế tiếp bằng mô hình học máy và học sâu, và trực quan hóa kết quả trên dashboard Dash.
+The project builds a PySpark ETL pipeline over surface-water monitoring data from 149 stations in China (2007–2018). It computes a **Water Quality Index (WQI)** using the VN_WQI structure (Vietnamese Decision 1460/QĐ-TCMT), forecasts next-week **pH, COD (CODMn) and WQI** with machine-learning and deep-learning models, and presents the results in a Dash dashboard.
 
-## Kết quả chính (tập test, từ 01/05/2016)
+## Key results (test set, from 2016-05-01)
 
-| Chỉ số | Mô hình tốt nhất | RMSE | R² | So với Persistence |
-|---|---|---|---|---|
-| pH | GRU | 0,182 | 0,894 | −11,3 % RMSE |
-| CODMn | XGBoost | 0,850 | 0,862 | ngang mốc |
-| WQI | GRU | 5,591 | 0,876 | −9,0 % RMSE |
+| Target | Best model | RMSE | R² | vs. Persistence |
+| --- | --- | --- | --- | --- |
+| pH | GRU | 0.182 | 0.894 | −11.3 % RMSE |
+| CODMn | XGBoost | 0.850 | 0.862 | on par |
+| WQI | GRU | 5.591 | 0.876 | −9.0 % RMSE |
 
-- Phân hạng WQI từ dự báo GRU: **82,4 %** số tuần trên tập test được xếp đúng hạng.
-- LSTM / GRU / BiLSTM dùng cửa sổ trượt **4 tuần**, chọn theo RMSE trên validation từ các cửa sổ {4, 8, 12, 24, 52}.
-- Tối ưu cấu hình Spark (partition, cache, shuffle partitions) giúp pipeline nhanh hơn tới **2,5 lần** so với cấu hình mặc định.
+- WQI classes derived from GRU forecasts are correct for **82.4 %** of test weeks.
+- LSTM / GRU / BiLSTM use a **4-week** sliding window, chosen by validation RMSE among {4, 8, 12, 24, 52}.
+- Tuning the Spark configuration (partitions, caching, shuffle partitions) made the pipeline up to **2.5×** faster than the default settings.
 
-## Cấu trúc thư mục
+## Repository layout
 
+```text
+HackData1_WaterQuality.ipynb      Main notebook: ETL → WQI → EDA → models → validation (saves output/results.pkl)
+HackData1_Spark_Benchmark.ipynb   Spark configuration benchmark (standalone)
+HackData1_Summary.ipynb           Summary; reads results.pkl and spark_benchmark.csv
+build_notebook.py                 Generates the three notebooks (won't overwrite executed ones unless --force)
+retrain_rnn.py                    Retrains LSTM/GRU/BiLSTM with another window size (default: 4 weeks)
+run_notebook.py                   Executes a notebook with nbclient
+make_report.py                    Generates report figures into prototype/images/
+dashboard/                        5-tab Dash dashboard (light and dark themes)
+demo/                             Dashboard demo video and the Playwright script that records it
+prototype/main.tex                LaTeX report (HCMUT template) → main.pdf
+output/                           Results: results.pkl, model_results.csv, spark_benchmark.csv, ...
+china_data_all/                   Raw data (not tracked in git)
 ```
-HackData1_WaterQuality.ipynb      Notebook chính: ETL → WQI → EDA → mô hình → kiểm chứng (lưu output/results.pkl)
-HackData1_Spark_Benchmark.ipynb   Benchmark các cấu hình Spark (độc lập)
-HackData1_Summary.ipynb           Tổng kết, đọc results.pkl và spark_benchmark.csv
-build_notebook.py                 Sinh 3 notebook trên (không ghi đè notebook đã có output, trừ khi --force)
-retrain_rnn.py                    Huấn luyện lại LSTM/GRU/BiLSTM với cửa sổ khác (mặc định 4 tuần)
-run_notebook.py                   Chạy một notebook bằng nbclient
-make_report.py                    Sinh hình cho báo cáo vào prototype/images/
-dashboard/                        Dashboard Dash 5 tab (giao diện sáng/tối)
-prototype/main.tex                Báo cáo LaTeX (template HCMUT) → main.pdf
-output/                           Kết quả: results.pkl, model_results.csv, spark_benchmark.csv, ...
-china_data_all/                   Dữ liệu thô (không đưa lên git)
-```
 
-## Cài đặt
+## Setup
 
-Yêu cầu Python 3.11 và Java 11 (cho PySpark).
+Requires Python 3.11 and Java 11 (for PySpark).
 
 ```bash
 python -m venv .venv
@@ -43,26 +44,30 @@ python -m venv .venv
 pip install pyspark==3.5.* tensorflow xgboost scikit-learn pandas pyarrow matplotlib plotly dash nbformat nbclient
 ```
 
-Dữ liệu: đặt các file CSV vào `china_data_all/` (ví dụ `weekly_land.csv`). Trên Google Colab, notebook tự mount Google Drive và đọc dữ liệu từ đó.
+Data: put the CSV files (e.g. `weekly_land.csv`) in `china_data_all/`. On Google Colab the notebook mounts Google Drive and reads the data from there.
 
-## Cách chạy
+## How to run
 
-1. **Notebook chính** — mở `HackData1_WaterQuality.ipynb` trên Colab hoặc VS Code và chạy toàn bộ (Run All). Cell cuối lưu `output/results.pkl`.
-2. **Benchmark Spark** — `python run_notebook.py HackData1_Spark_Benchmark.ipynb`.
-3. **Tổng kết** — chạy `HackData1_Summary.ipynb`.
-4. **Huấn luyện lại mạng hồi quy** (tùy chọn) — `python retrain_rnn.py --win 4`. Script cập nhật `output/results.pkl` và giữ bản cũ ở `output/results_win12.pkl`.
-5. **Dashboard** — `python dashboard/app.py` rồi mở <http://localhost:8060>. Tham số URL: `?tab=overview|site|compare|model|spark`, `?theme=dark`.
-6. **Báo cáo** — `python make_report.py` để sinh hình, sau đó trong `prototype/` chạy `pdflatex main.tex` hai lần.
+1. **Main notebook** — open `HackData1_WaterQuality.ipynb` in Colab or VS Code and run all cells. The last cell saves `output/results.pkl`.
+2. **Spark benchmark** — `python run_notebook.py HackData1_Spark_Benchmark.ipynb`.
+3. **Summary** — run `HackData1_Summary.ipynb`.
+4. **Retrain the recurrent models** (optional) — `python retrain_rnn.py --win 4`. This updates `output/results.pkl` and keeps the previous version as `output/results_win12.pkl`.
+5. **Dashboard** — `python dashboard/app.py`, then open <http://localhost:8060>. URL parameters: `?tab=overview|site|compare|model|spark`, `?theme=dark`.
+6. **Report** — run `python make_report.py` to build the figures, then run `pdflatex main.tex` twice inside `prototype/`.
 
-> **Lưu ý trên Windows:** khi không có `winutils`/`HADOOP_HOME`, Spark không ghi được file. Notebook tự chuyển sang ghi Parquet bằng pyarrow, và benchmark bỏ qua các cấu hình đọc Parquet.
+> **Note for Windows:** without `winutils` / `HADOOP_HOME`, Spark cannot write files. The notebook falls back to writing Parquet with pyarrow, and the benchmark skips the Parquet-read configurations.
 
-## Phương pháp tóm tắt
+## Method overview
 
-- **ETL (PySpark):** chuẩn hóa ngày theo nhiều định dạng, lọc ngoại lai theo ngưỡng vật lý rồi theo IQR (k = 3) cho từng trạm × chỉ tiêu, dựng lưới tuần đều và forward-fill tối đa 4 tuần.
-- **WQI:** `WQI = q_pH/100 × trung bình(q_DO, q_CODMn, q_NH4)`, phân 6 hạng từ Rất tốt (≥ 91) đến Rất nặng (< 10).
-- **Mô hình:** Persistence (mốc), Random Forest và GBT (Spark MLlib, grid search trên validation), XGBoost (early stopping), LSTM/GRU/BiLSTM đa đầu ra. 69 đặc trưng gồm lag, thống kê trượt, mùa vụ và tọa độ.
-- **Kiểm chứng:** chia theo thời gian (train < 22/03/2015 ≤ val < 01/05/2016 ≤ test), cross-validation mở rộng dần, biểu đồ Actual vs Predicted.
+- **ETL (PySpark):** parse dates from several formats; remove outliers using physical bounds, then IQR (k = 3) per station × indicator; build a regular weekly grid and forward-fill gaps of up to 4 weeks.
+- **WQI:** `WQI = q_pH/100 × mean(q_DO, q_CODMn, q_NH4)`, grouped into 6 classes from Excellent (≥ 91) to Severely polluted (< 10).
+- **Models:** Persistence (baseline), Random Forest and GBT (Spark MLlib, grid search on validation), XGBoost (early stopping), and multi-output LSTM/GRU/BiLSTM. The 69 features include lags, rolling statistics, seasonality and station coordinates.
+- **Validation:** time-based split (train < 2015-03-22 ≤ validation < 2016-05-01 ≤ test), expanding-window cross-validation, and Actual vs. Predicted plots.
 
-## Giấy phép
+## Demo
 
-Phát hành theo [giấy phép MIT](LICENSE).
+A screen recording of the dashboard (1 min 23 s) is in [`demo/dashboard_demo.mp4`](demo/dashboard_demo.mp4). To record it again, start the dashboard, then run `pip install playwright imageio-ffmpeg`, `playwright install ffmpeg` and `python demo/record_demo.py` (it drives the installed Microsoft Edge).
+
+## License
+
+Released under the [MIT License](LICENSE).
