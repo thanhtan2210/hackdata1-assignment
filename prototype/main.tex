@@ -259,7 +259,7 @@ Thang điểm pH lấy theo QĐ 1460. QĐ 1460 không có ngưỡng cho CODMn, n
   \begin{itemize}
   \item RF và GBT của Spark MLlib, chọn tham số bằng grid search (WQI: RF 100 cây, độ sâu 8; GBT 60 vòng, độ sâu 4).
   \item XGBoost có early stopping (WQI: độ sâu 4, learning rate 0,03, 287 cây).
-  \item LSTM, GRU và BiLSTM: 2 lớp 64$\to$32, Dropout 0,2, cửa sổ trượt 12 tuần, dự báo đồng thời 3 chỉ số, chuẩn hóa MinMax chỉ fit trên train.
+  \item LSTM, GRU và BiLSTM: 2 lớp 64$\to$32, Dropout 0,2, cửa sổ trượt 4 tuần (chọn theo validation), dự báo đồng thời 3 chỉ số, chuẩn hóa MinMax chỉ fit trên train.
   \end{itemize}
 \item \textbf{Mốc so sánh:} Persistence, tức giá trị tuần sau bằng giá trị tuần này.
 \end{itemize}
@@ -274,9 +274,9 @@ Persistence & 0,093 & 0,205 & 0,866 & -- & 0,368 & 0,852 & 0,861 & -- & 2,578 & 
 RF (Spark) & 0,123 & 0,208 & 0,862 & $-$1,5 & 0,496 & 1,042 & 0,792 & $-$22,4 & 3,407 & 6,122 & 0,851 & +0,4 \\
 GBT (Spark) & 0,122 & 0,207 & 0,863 & $-$0,8 & 0,523 & 1,255 & 0,699 & $-$47,3 & 3,430 & 6,129 & 0,851 & +0,3 \\
 XGBoost & 0,121 & 0,204 & 0,867 & +0,4 & 0,472 & \textbf{0,850} & \textbf{0,862} & +0,2 & 3,336 & 6,019 & 0,856 & +2,1 \\
-LSTM & 0,140 & 0,208 & 0,865 & $-$1,7 & 0,913 & 1,328 & 0,671 & $-$55,9 & 5,212 & 6,725 & 0,826 & $-$9,4 \\
-GRU & 0,125 & \textbf{0,195} & \textbf{0,881} & +4,7 & 0,743 & 1,069 & 0,787 & $-$25,5 & 3,397 & \textbf{5,621} & \textbf{0,878} & +8,5 \\
-BiLSTM & 0,129 & 0,202 & 0,873 & +1,5 & 0,775 & 1,111 & 0,769 & $-$30,5 & 3,753 & 5,865 & 0,867 & +4,6 \\ \bottomrule
+LSTM & 0,119 & 0,185 & 0,890 & +9,6 & 0,765 & 1,112 & 0,758 & $-$30,6 & 3,612 & 5,763 & 0,868 & +6,2 \\
+GRU & 0,114 & \textbf{0,182} & \textbf{0,894} & +11,3 & 0,803 & 1,173 & 0,731 & $-$37,8 & 3,143 & \textbf{5,591} & \textbf{0,876} & +9,0 \\
+BiLSTM & 0,114 & 0,185 & 0,890 & +9,6 & 0,697 & 1,036 & 0,790 & $-$21,7 & 3,179 & 5,680 & 0,872 & +7,6 \\ \bottomrule
 \end{tabular}
 \caption{Kết quả trên tập test. $\Delta$ = \% giảm RMSE so với Persistence (dương là tốt hơn). Chữ đậm là mô hình tốt nhất của từng chỉ số.}
 \end{table}
@@ -285,8 +285,8 @@ BiLSTM & 0,129 & 0,202 & 0,873 & +1,5 & 0,775 & 1,111 & 0,769 & $-$30,5 & 3,753 
 \textbf{Nhận xét:}
 \begin{itemize}
 \item \textbf{Persistence là mốc rất khó vượt} (R$^2$ 0,85--0,87) vì chất lượng nước thay đổi chậm giữa các tuần. Phần mô hình vượt được mốc này mới là giá trị thật nó mang lại.
-\item \textbf{WQI:} GRU tốt nhất (RMSE 5,62; R$^2$ 0,878; giảm 8,5\% RMSE so với Persistence), sau đó là BiLSTM (+4,6\%) và XGBoost (+2,1\%). Chuỗi 12 tuần giúp mạng hồi quy nắm được mùa vụ và các đợt suy giảm.
-\item \textbf{pH:} GRU tốt nhất (R$^2$ 0,881; +4,7\%). Các mô hình cây chỉ ngang Persistence vì pH dao động rất hẹp (độ lệch chuẩn 0,55).
+\item \textbf{WQI:} GRU tốt nhất (RMSE 5,59; R$^2$ 0,876; giảm 9,0\% RMSE so với Persistence), sau đó là BiLSTM (+7,6\%), LSTM (+6,2\%) và XGBoost (+2,1\%). Chuỗi 4 tuần gần nhất đủ để mạng hồi quy bắt được xu hướng ngắn hạn và các đợt suy giảm; mùa vụ do đặc trưng sin/cos tuần đảm nhận.
+\item \textbf{pH:} GRU tốt nhất (R$^2$ 0,894; +11,3\%); cả 3 mạng hồi quy đều vượt Persistence khoảng 10\%. Các mô hình cây chỉ ngang Persistence vì pH dao động rất hẹp (độ lệch chuẩn 0,55).
 \item \textbf{CODMn:} chỉ XGBoost ngang được Persistence (RMSE 0,850 so với 0,852), các mô hình còn lại kém hơn rõ. Nguyên nhân có thể là CODMn có đuôi rất dài (tối đa 99,8 mg/l): RF và GBT bị kéo về giá trị trung bình, còn RNN với chuẩn hóa MinMax mất độ phân giải ở vùng giá trị thấp.
 \item Với WQI và pH, mô hình tốt nhất có MAE cao hơn Persistence nhưng RMSE thấp hơn. Mô hình làm mượt dự báo nên sai nhẹ ở các tuần ổn định, đổi lại giảm được các sai số lớn ở những tuần biến động mạnh.
 \end{itemize}
@@ -329,8 +329,8 @@ WQI & \textbf{6,380} & 9,208 & 6,572 & 6,630 & 8,041 \\ \bottomrule
 
 \begin{itemize}
 \item \textbf{Độ ổn định theo thời gian:} R$^2$ qua 4 fold dao động ít (WQI: 0,884 $\pm$ 0,020). RMSE nhìn chung giảm ở các fold sau, khi tập huấn luyện lớn dần.
-\item \textbf{Phân hạng:} khi xếp hạng WQI từ giá trị dự báo của GRU, 80,4\% trong 7.064 tuần trên tập test được xếp đúng hạng. Tỷ lệ xếp đúng theo hạng thực tế: Rất tốt 81\%, Tốt 84\%, Trung bình 78\%, Kém 67\%, Ô nhiễm nặng 71\%, Rất nặng 0\%. Hạng Rất nặng (76 tuần) không được xếp đúng tuần nào, vì mô hình dự báo cao hơn thực tế (trung bình 22,6 so với 7,7).
-\item \textbf{Cửa sổ trượt:} cửa sổ 4 tuần cho RMSE thấp nhất ở cả 3 chỉ số. Cửa sổ 52 tuần làm giảm 23\% số mẫu huấn luyện vì cần các đoạn dữ liệu liên tục dài. Bảng 3 dùng cửa sổ 12 tuần, nên chuyển sang cửa sổ 4 tuần là hướng cải thiện tiếp theo.
+\item \textbf{Phân hạng:} khi xếp hạng WQI từ giá trị dự báo của GRU, 82,4\% trong 10.394 tuần trên tập test được xếp đúng hạng. Tỷ lệ xếp đúng theo hạng thực tế: Rất tốt 84\%, Tốt 85\%, Trung bình 77\%, Kém 71\%, Ô nhiễm nặng 73\%, Rất nặng 0\%. Hạng Rất nặng (92 tuần) không được xếp đúng tuần nào, vì mô hình dự báo cao hơn thực tế (trung bình 25,1 so với 7,7).
+\item \textbf{Cửa sổ trượt:} cửa sổ 4 tuần cho RMSE thấp nhất ở cả 3 chỉ số. Cửa sổ 52 tuần làm giảm 23\% số mẫu huấn luyện vì cần các đoạn dữ liệu liên tục dài. Vì vậy Bảng 3 dùng cửa sổ 4 tuần; so với cửa sổ 12 tuần, RMSE WQI của GRU giảm từ 5,62 xuống 5,59 và RMSE CODMn của LSTM giảm từ 1,33 xuống 1,11.
 \end{itemize}
 
 %=====================================================================
@@ -353,6 +353,6 @@ WQI & \textbf{6,380} & 9,208 & 6,572 & 6,630 & 8,041 \\ \bottomrule
 
 %=====================================================================
 \section{Kết luận}
-Pipeline PySpark đã xử lý khoảng 670 nghìn dòng dữ liệu thô và dựng được chuỗi tuần đều nhau cho 149 trạm. WQI cho thấy chất lượng nước sông Trung Quốc cải thiện rõ trong giai đoạn 2007--2018; ô nhiễm còn lại chủ yếu do NH$_4$-N và DO ở các trạm miền Bắc. Về dự báo, \textbf{GRU tốt nhất cho WQI và pH} (R$^2$ 0,878 và 0,881), còn \textbf{XGBoost tốt nhất cho CODMn} (R$^2$ 0,862). Mốc Persistence rất khó vượt vì các chuỗi này thay đổi chậm giữa các tuần. Hướng cải thiện: dùng cửa sổ 4 tuần, biến đổi log cho CODMn và NH$_4$-N, và thêm đặc trưng từ các trạm lân cận trên cùng lưu vực.
+Pipeline PySpark đã xử lý khoảng 670 nghìn dòng dữ liệu thô và dựng được chuỗi tuần đều nhau cho 149 trạm. WQI cho thấy chất lượng nước sông Trung Quốc cải thiện rõ trong giai đoạn 2007--2018; ô nhiễm còn lại chủ yếu do NH$_4$-N và DO ở các trạm miền Bắc. Về dự báo, \textbf{GRU tốt nhất cho WQI và pH} (R$^2$ 0,876 và 0,894), còn \textbf{XGBoost tốt nhất cho CODMn} (R$^2$ 0,862). Mốc Persistence rất khó vượt vì các chuỗi này thay đổi chậm giữa các tuần. Hướng cải thiện: biến đổi log cho CODMn và NH$_4$-N, và thêm đặc trưng từ các trạm lân cận trên cùng lưu vực.
 
 \end{document}

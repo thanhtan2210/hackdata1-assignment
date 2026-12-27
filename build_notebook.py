@@ -681,7 +681,7 @@ nếu các biến rolling (`_ma12`, `_sd12`) và mùa vụ (`woy_sin/cos`) cũng
 
 md(r"""
 ### 3.5 Học sâu: LSTM & GRU với cửa sổ trượt (sliding window)
-* Mỗi mẫu = chuỗi **12 tuần liên tiếp** của 1 trạm (7 biến: pH, DO, NH4N, CODMn, WQI, sin/cos tuần) → dự báo đồng thời 3 target tuần kế tiếp (multi-output).
+* Mỗi mẫu = chuỗi **4 tuần liên tiếp** của 1 trạm (7 biến: pH, DO, NH4N, CODMn, WQI, sin/cos tuần) → dự báo đồng thời 3 target tuần kế tiếp (multi-output).
 * Chuẩn hóa `MinMaxScaler` **chỉ fit trên train** để không rò rỉ.
 * Cửa sổ chỉ được tạo trên các đoạn tuần liên tiếp (lưới đều + không có lỗ).
 * Mẫu được gán vào train/val/test theo **tuần của target**, cùng mốc cắt với các mô hình ML.
@@ -692,7 +692,7 @@ from tensorflow import keras
 from sklearn.preprocessing import MinMaxScaler
 tf.random.set_seed(42); np.random.seed(42)
 
-WIN = 12
+WIN = 4   # chọn theo nghiên cứu cửa sổ ở mục 3.6 (val RMSE thấp nhất)
 SEQ_VARS = VARS + ['woy_sin', 'woy_cos']
 seq_df = (wide.withColumn('woy_sin', F.sin(2 * np.pi * F.weekofyear('week') / 52.0))
               .withColumn('woy_cos', F.cos(2 * np.pi * F.weekofyear('week') / 52.0))

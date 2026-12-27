@@ -207,7 +207,7 @@ Tham số được chọn trên tập validation, sau đó mô hình được hu
 Các mô hình gồm: <b>RF và GBT của Spark MLlib</b> (grid search: RF chọn {int(bp[('WQI','RF (Spark)')]['numTrees'])} cây, độ sâu {int(bp[('WQI','RF (Spark)')]['maxDepth'])};
 GBT chọn {int(bp[('WQI','GBT (Spark)')]['maxIter'])} vòng, độ sâu {int(bp[('WQI','GBT (Spark)')]['maxDepth'])}), <b>XGBoost</b> (dùng early stopping; với WQI chọn
 depth {int(bp[('WQI','XGBoost')]['max_depth'])}, lr {bp[('WQI','XGBoost')]['learning_rate']}, {int(bp[('WQI','XGBoost')]['n_estimators'])} cây),
-và <b>LSTM / GRU / BiLSTM</b> (2 lớp 64→32, Dropout 0,2, cửa sổ trượt 12 tuần, dự báo đồng thời 3 chỉ số, chuẩn hóa MinMax chỉ fit trên train).
+và <b>LSTM / GRU / BiLSTM</b> (2 lớp 64→32, Dropout 0,2, cửa sổ trượt 4 tuần, dự báo đồng thời 3 chỉ số, chuẩn hóa MinMax chỉ fit trên train).
 Mốc so sánh là <b>Persistence</b> (giá trị tuần sau = giá trị tuần này).</p>
 {model_table()}
 <p class="cap">Bảng 3. Kết quả trên tập test. ΔRMSE = % giảm RMSE so với Persistence (dương là tốt hơn). Ô tô xanh là mô hình có RMSE thấp nhất.</p>
@@ -219,7 +219,7 @@ Mốc so sánh là <b>Persistence</b> (giá trị tuần sau = giá trị tuần
 <ul>
 <li><b>Mốc Persistence rất mạnh</b> (R² khoảng 0,85–0,87) vì chất lượng nước có quán tính cao giữa các tuần. Vượt được mốc này mới là phần giá trị thật mà mô hình mang lại.</li>
 <li><b>WQI:</b> GRU tốt nhất (RMSE {g('WQI','GRU').RMSE:.2f}, R² {g('WQI','GRU').R2:.3f}), giảm {g('WQI','GRU').gain:.1f}% RMSE so với Persistence;
-BiLSTM ({g('WQI','BiLSTM').gain:+.1f}%) và XGBoost ({g('WQI','XGBoost').gain:+.1f}%) đứng sau. Mạng hồi quy tận dụng được tốt chuỗi 12 tuần để nhận ra mùa vụ và các đợt suy giảm.</li>
+BiLSTM ({g('WQI','BiLSTM').gain:+.1f}%) và XGBoost ({g('WQI','XGBoost').gain:+.1f}%) đứng sau. Mạng hồi quy bắt được xu hướng ngắn hạn từ chuỗi 4 tuần gần nhất.</li>
 <li><b>pH:</b> GRU tốt nhất (R² {g('pH','GRU').R2:.3f}, {g('pH','GRU').gain:+.1f}%). Các mô hình cây chỉ ngang Persistence vì pH dao động rất hẹp (độ lệch chuẩn 0,55).</li>
 <li><b>CODMn:</b> chỉ XGBoost ngang được Persistence (RMSE {g('CODMn','XGBoost').RMSE:.3f} so với {g('CODMn','Persistence').RMSE:.3f}). Các mô hình khác kém hơn rõ,
 có thể do CODMn có đuôi rất dài (tối đa 99,8 mg/l): RF và GBT bị kéo về trung bình ở các giá trị cực trị, còn RNN với chuẩn hóa MinMax bị nén độ phân giải ở vùng giá trị thấp.</li>
@@ -237,7 +237,7 @@ do mô hình có thêm dữ liệu huấn luyện và nước ít biến động
 <li><b>Phân hạng:</b> khi xếp hạng WQI từ giá trị dự báo bằng {best_model['WQI']}, {cls_acc*100:.1f}% số tuần trên tập test được xếp đúng hạng.
 Tỷ lệ xếp đúng theo hạng thực tế: {cls_by}.</li>
 <li><b>Cửa sổ trượt:</b> cửa sổ 4 tuần cho RMSE validation thấp nhất cho cả 3 chỉ số. Cửa sổ dài (52 tuần) làm giảm khoảng 23% số mẫu huấn luyện vì cần đoạn dữ liệu liên tục dài.
-Mô hình trong Bảng 3 dùng cửa sổ 12 tuần, nên chuyển sang cửa sổ 4 tuần là hướng cải thiện tiếp theo.</li>
+Bảng 3 dùng cửa sổ 4 tuần (chọn theo validation).</li>
 </ul>
 
 <h2>5. Tối ưu cấu hình Spark (điểm cộng)</h2>

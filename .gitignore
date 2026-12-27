@@ -15,3 +15,4 @@ prototype/*.log
 prototype/*.out
 prototype/*.toc
 prototype/*.synctex.gz
+output/results_win12.pkl
