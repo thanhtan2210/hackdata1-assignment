@@ -1,0 +1,358 @@
+\documentclass[a4paper]{article}
+\usepackage{a4wide,amssymb,epsfig,latexsym,multicol,array,hhline,fancyhdr}
+\usepackage{vntex}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amsmath}
+\usepackage{lastpage}
+\usepackage[lined,boxed,commentsnumbered]{algorithm2e}
+\usepackage{enumerate}
+\usepackage{color}
+\usepackage{graphicx}							% Standard graphics package
+\usepackage{array}
+\usepackage{tabularx, caption}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{rotating}
+\usepackage{graphics}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{epsfig}
+\usepackage{tikz}
+\usetikzlibrary{arrows,snakes,backgrounds}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{urlcolor=blue,linkcolor=black,citecolor=black,colorlinks=true}
+%\usepackage{pstcol} 								% PSTricks with the standard color package
+\usepackage{xcolor}
+
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\newtheorem{theorem}{{\bf Theorem}}
+\newtheorem{property}{{\bf Property}}
+\newtheorem{proposition}{{\bf Proposition}}
+\newtheorem{corollary}[proposition]{{\bf Corollary}}
+\newtheorem{lemma}[proposition]{{\bf Lemma}}
+\AtBeginDocument{\renewcommand*\contentsname{MỤC LỤC}}
+\AtBeginDocument{\renewcommand*\refname{References}}
+%\usepackage{fancyhdr}
+\setlength{\headheight}{40pt}
+\pagestyle{fancy}
+\fancyhead{} % clear all header fields
+\fancyhead[L]{
+ \begin{tabular}{rl}
+    \begin{picture}(25,15)(0,0)
+    \put(0,-8){\includegraphics[width=8mm, height=8mm]{images/hcmut.png}}
+    %\put(0,-8){\epsfig{width=10mm,figure=hcmut.eps}}
+   \end{picture}&
+	%\includegraphics[width=8mm, height=8mm]{hcmut.png} & %
+	\begin{tabular}{l}
+		\textbf{\bf \ttfamily University of Technology, Ho Chi Minh City}\\
+		\textbf{\bf \ttfamily Faculty of Computer Science and Engineering}
+	\end{tabular} 	
+ \end{tabular}
+}
+\fancyhead[R]{
+	\begin{tabular}{l}
+		\tiny \bf \\
+		\tiny \bf 
+	\end{tabular}  }
+\fancyfoot{} % clear all footer fields
+\fancyfoot[L]{\scriptsize \ttfamily Assignment for Big Data - Academic year 2026}
+\fancyfoot[R]{\scriptsize \ttfamily Page {\thepage}/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+
+%%%
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+\makeatletter
+\newcounter {subsubsubsection}[subsubsection]
+\renewcommand\thesubsubsubsection{\thesubsubsection .\@alph\c@subsubsubsection}
+\newcommand\subsubsubsection{\@startsection{subsubsubsection}{4}{\z@}%
+                                     {-3.25ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\newcommand*\l@subsubsubsection{\@dottedtocline{3}{10.0em}{4.1em}}
+\newcommand*{\subsubsubsectionmark}[1]{}
+\makeatother
+
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+VIETNAM NATIONAL UNIVERSITY, HO CHI MINH CITY \\
+UNIVERSITY OF TECHNOLOGY \\
+FACULTY OF COMPUTER SCIENCE AND ENGINEERING
+\end{center}
+
+\vspace{1cm}
+
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=3cm]{images/hcmut.png}
+\end{center}
+\end{figure}
+
+\vspace{1cm}
+
+
+\begin{center}
+\begin{tabular}{c}
+\multicolumn{1}{l}{\textbf{{\Large BIG DATA (CO3138)}}}\\
+~~\\
+\hline
+\\
+\multicolumn{1}{l}{\textbf{{\Large Lab Assignment -- HackData 1}}}\\
+\\
+\textbf{{\Large PHÂN TÍCH VÀ DỰ BÁO CHỈ SỐ}}\\
+\textbf{{\Large CHẤT LƯỢNG NƯỚC VỚI PYSPARK}}\\
+\\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{3cm}
+
+\begin{table}[h]
+\begin{tabular}{rrl}
+\hspace{5 cm} & Advisor: & Đinh Phúc Hưng\\
+& Group: & Nhóm 14\\
+& Student: & Phan Thanh Tấn - 2213076 \\
+\end{tabular}
+\end{table}
+
+\begin{center}
+{\footnotesize HO CHI MINH CITY, DECEMBER 2026}
+\end{center}
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+\newgeometry{left=17mm,right=17mm,top=30mm,bottom=22mm,headheight=40pt}
+\setlength{\headwidth}{\textwidth}
+\small
+\setlist{nosep,leftmargin=14pt}
+
+\setlength{\parskip}{3pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\textfloatsep}{6pt}
+\setlength{\intextsep}{5pt}
+\captionsetup{font=footnotesize}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.6ex \@plus -.5ex}{0.8ex}{\normalfont\large\bfseries}}
+\makeatother
+
+%=====================================================================
+\section{Dữ liệu và xử lý ETL bằng PySpark}
+Dữ liệu là bộ China Water Quality Monitoring (CNEMC/NMEMC/GRQA). Phần dự báo dùng \texttt{weekly\_land.csv}: 149 trạm sông/hồ, đo hằng tuần pH, DO, NH$_4$-N và CODMn trong giai đoạn 10/2007--12/2018. Phần thống kê và bản đồ dùng thêm \texttt{full\_dataset.csv} (336 nghìn dòng, 2.384 trạm sông và biển) và \texttt{monthly\_ocean.csv}. Các trạm sông chỉ đo \textbf{CODMn} (chỉ số pemanganat) nên CODMn được dùng làm chỉ số COD để dự báo.
+
+Toàn bộ ETL chạy trên Spark DataFrame:
+\begin{itemize}
+\item Đọc CSV với schema khai báo trước, chuẩn hóa ba định dạng ngày khác nhau và đơn vị đo ($\mu$g/l $\to$ mg/l).
+\item Lọc nhiễu hai lớp: trước tiên loại giá trị ngoài miền vật lý, sau đó lọc theo IQR ($k=3$) riêng cho từng trạm $\times$ chỉ số bằng \texttt{percentile\_approx}.
+\item Pivot sang dạng rộng, dựng lưới trạm $\times$ tuần đều nhau bằng \texttt{sequence/explode}, và điền giá trị thiếu bằng forward-fill tối đa 4 tuần (\texttt{last(ignorenulls)} trên Window).
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\begin{minipage}{0.42\textwidth}\centering
+\begin{tabular}{lrrr}
+\toprule
+Chỉ số & Trước & Sau & Loại bỏ \\ \midrule
+pH & 54.484 & 54.422 & 0,11\% \\
+DO & 54.391 & 54.323 & 0,13\% \\
+NH$_4$-N & 54.497 & 53.646 & 1,56\% \\
+CODMn & 54.379 & 53.895 & 0,89\% \\ \bottomrule
+\end{tabular}
+\caption{Số dòng trước và sau lọc nhiễu. Tổng: 217.751 $\to$ 216.286 dòng (loại 0,67\%).}
+\end{minipage}\hfill
+\begin{minipage}{0.55\textwidth}\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Chỉ số & TB & Std & P25 & Trung vị & Max \\ \midrule
+pH & 7,68 & 0,55 & 7,30 & 7,70 & 10,3 \\
+DO & 8,00 & 2,55 & 6,58 & 7,92 & 20,0 \\
+NH$_4$-N & 0,67 & 1,94 & 0,15 & 0,25 & 45,7 \\
+CODMn & 4,32 & 4,51 & 2,10 & 3,30 & 99,8 \\
+WQI & 80,44 & 20,68 & 73,39 & 86,96 & 100 \\ \bottomrule
+\end{tabular}
+\caption{Thống kê mô tả trên 63.799 dòng trạm $\times$ tuần (mg/l).}
+\end{minipage}
+\end{table}
+
+NH$_4$-N bị loại nhiều nhất vì phân bố lệch phải mạnh: trung vị 0,25 mg/l nhưng có giá trị tới 45,7 mg/l. Hệ số $k=3$ giữ lại các đợt ô nhiễm thật và chỉ loại các giá trị bất thường so với chính lịch sử của trạm đó.
+
+%=====================================================================
+\section{Chỉ số WQI và kết quả phân tích}
+WQI được tính theo cấu trúc VN\_WQI (QĐ 1460/QĐ-TCMT):
+\[
+WQI = \frac{WQI_{pH}}{100}\times\frac{WQI_{DO}+WQI_{CODMn}+WQI_{NH_4}}{3}.
+\]
+Thang điểm pH lấy theo QĐ 1460. QĐ 1460 không có ngưỡng cho CODMn, nên ngưỡng của DO, CODMn và NH$_4$-N lấy theo 5 cấp chất lượng của GB 3838-2002 (cấp I--V tương ứng $q=100/75/50/25/10$, nội suy tuyến tính giữa các mức). Toàn bộ công thức được viết bằng biểu thức Spark (\texttt{when}), không dùng UDF Python.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{images/fig1_wqi.png}
+\caption{(a) WQI trung bình theo trạm; (b) WQI theo năm (xanh) và theo tháng (cam); (c) cơ cấu hạng WQI theo năm.}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.82\textwidth]{images/fig2_limit_trend.png}
+\caption{(a) Thông số giới hạn (điểm phụ $q$ thấp nhất) khi WQI $<51$; (b) độ dốc WQI theo từng trạm (\texttt{regr\_slope}, 148 trạm).}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Cơ cấu chất lượng:} 39,2\% số quan trắc ở hạng Rất tốt, 32,4\% Tốt, 18,7\% Trung bình và 9,7\% ở mức Kém hoặc tệ hơn.
+\item \textbf{Xu hướng:} WQI trung bình tăng từ 76,1 (2007) lên 84,6 (2017). 107/148 trạm có độ dốc dương (trung vị $+0{,}35$ điểm/năm), tức chất lượng nước sông được cải thiện rõ.
+\item \textbf{Mùa vụ:} WQI thấp nhất vào tháng 6--8 ($\approx$78,3) và cao nhất vào tháng 10--12 ($\approx$82,2). Nguyên nhân có thể là nhiệt độ cao làm giảm DO hòa tan và mưa lũ cuốn theo chất hữu cơ.
+\item \textbf{Nguyên nhân ô nhiễm:} khi WQI $<51$, thông số giới hạn là NH$_4$-N (40,0\%), DO (29,2\%), CODMn (22,9\%), còn pH chỉ 8,0\%. Ô nhiễm chủ yếu là hữu cơ và dinh dưỡng. Các trạm kém nhất là Cangzhou Dongsongmen (WQI 4,9; NH$_4$-N 11,4 mg/l), Yuncheng Hejindaqiao (19,7) và Changchun Nanlou (24,0), đều ở miền Bắc và Đông Bắc Trung Quốc.
+\item \textbf{Dashboard} (Plotly Dash, \texttt{dashboard/app.py}) gồm 5 tab: Tổng quan, Chi tiết trạm, So sánh, Mô hình dự báo, Spark \& kiểm chứng. Bộ lọc trạm, chỉ số và giai đoạn áp dụng cho mọi biểu đồ; có thể chọn trạm bằng cách click trên bản đồ, và có giao diện sáng/tối (Hình 3).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.495\textwidth}\centering\includegraphics[width=\textwidth]{images/dash_overview.png}\\[-1pt]{\footnotesize (a) Tab Tổng quan: chỉ số chính, bản đồ, thông số gây ô nhiễm}\end{minipage}\hfill
+\begin{minipage}[t]{0.495\textwidth}\centering\includegraphics[width=\textwidth]{images/dash_model.png}\\[-1pt]{\footnotesize (b) Tab Mô hình dự báo: RMSE và Actual vs Predicted theo trạm}\end{minipage}
+\caption{Giao diện dashboard tương tác.}
+\end{figure}
+
+%=====================================================================
+\section{Mô hình dự báo pH, COD (CODMn) và WQI tuần kế tiếp}
+\textbf{Thiết lập thực nghiệm:}
+\begin{itemize}
+\item \textbf{Đặc trưng:} 69 đặc trưng tạo bằng Spark Window, gồm giá trị hiện tại, lag 1--4 tuần, trung bình và độ lệch chuẩn trượt 4 và 12 tuần của 5 biến, sin/cos của tuần trong năm, và tọa độ trạm.
+\item \textbf{Chia dữ liệu theo thời gian:} train trước 22/03/2015, validation đến 01/05/2016, test từ 01/05/2016 đến 12/2018. Tham số được chọn trên validation, sau đó mô hình được huấn luyện lại trên train + validation.
+\item \textbf{Mô hình:}
+  \begin{itemize}
+  \item RF và GBT của Spark MLlib, chọn tham số bằng grid search (WQI: RF 100 cây, độ sâu 8; GBT 60 vòng, độ sâu 4).
+  \item XGBoost có early stopping (WQI: độ sâu 4, learning rate 0,03, 287 cây).
+  \item LSTM, GRU và BiLSTM: 2 lớp 64$\to$32, Dropout 0,2, cửa sổ trượt 12 tuần, dự báo đồng thời 3 chỉ số, chuẩn hóa MinMax chỉ fit trên train.
+  \end{itemize}
+\item \textbf{Mốc so sánh:} Persistence, tức giá trị tuần sau bằng giá trị tuần này.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{l|rrrr|rrrr|rrrr}
+\toprule
+ & \multicolumn{4}{c|}{pH} & \multicolumn{4}{c|}{CODMn} & \multicolumn{4}{c}{WQI} \\
+Mô hình & MAE & RMSE & R$^2$ & $\Delta$ & MAE & RMSE & R$^2$ & $\Delta$ & MAE & RMSE & R$^2$ & $\Delta$ \\ \midrule
+Persistence & 0,093 & 0,205 & 0,866 & -- & 0,368 & 0,852 & 0,861 & -- & 2,578 & 6,146 & 0,850 & -- \\
+RF (Spark) & 0,123 & 0,208 & 0,862 & $-$1,5 & 0,496 & 1,042 & 0,792 & $-$22,4 & 3,407 & 6,122 & 0,851 & +0,4 \\
+GBT (Spark) & 0,122 & 0,207 & 0,863 & $-$0,8 & 0,523 & 1,255 & 0,699 & $-$47,3 & 3,430 & 6,129 & 0,851 & +0,3 \\
+XGBoost & 0,121 & 0,204 & 0,867 & +0,4 & 0,472 & \textbf{0,850} & \textbf{0,862} & +0,2 & 3,336 & 6,019 & 0,856 & +2,1 \\
+LSTM & 0,140 & 0,208 & 0,865 & $-$1,7 & 0,913 & 1,328 & 0,671 & $-$55,9 & 5,212 & 6,725 & 0,826 & $-$9,4 \\
+GRU & 0,125 & \textbf{0,195} & \textbf{0,881} & +4,7 & 0,743 & 1,069 & 0,787 & $-$25,5 & 3,397 & \textbf{5,621} & \textbf{0,878} & +8,5 \\
+BiLSTM & 0,129 & 0,202 & 0,873 & +1,5 & 0,775 & 1,111 & 0,769 & $-$30,5 & 3,753 & 5,865 & 0,867 & +4,6 \\ \bottomrule
+\end{tabular}
+\caption{Kết quả trên tập test. $\Delta$ = \% giảm RMSE so với Persistence (dương là tốt hơn). Chữ đậm là mô hình tốt nhất của từng chỉ số.}
+\end{table}
+
+
+\textbf{Nhận xét:}
+\begin{itemize}
+\item \textbf{Persistence là mốc rất khó vượt} (R$^2$ 0,85--0,87) vì chất lượng nước thay đổi chậm giữa các tuần. Phần mô hình vượt được mốc này mới là giá trị thật nó mang lại.
+\item \textbf{WQI:} GRU tốt nhất (RMSE 5,62; R$^2$ 0,878; giảm 8,5\% RMSE so với Persistence), sau đó là BiLSTM (+4,6\%) và XGBoost (+2,1\%). Chuỗi 12 tuần giúp mạng hồi quy nắm được mùa vụ và các đợt suy giảm.
+\item \textbf{pH:} GRU tốt nhất (R$^2$ 0,881; +4,7\%). Các mô hình cây chỉ ngang Persistence vì pH dao động rất hẹp (độ lệch chuẩn 0,55).
+\item \textbf{CODMn:} chỉ XGBoost ngang được Persistence (RMSE 0,850 so với 0,852), các mô hình còn lại kém hơn rõ. Nguyên nhân có thể là CODMn có đuôi rất dài (tối đa 99,8 mg/l): RF và GBT bị kéo về giá trị trung bình, còn RNN với chuẩn hóa MinMax mất độ phân giải ở vùng giá trị thấp.
+\item Với WQI và pH, mô hình tốt nhất có MAE cao hơn Persistence nhưng RMSE thấp hơn. Mô hình làm mượt dự báo nên sai nhẹ ở các tuần ổn định, đổi lại giảm được các sai số lớn ở những tuần biến động mạnh.
+\end{itemize}
+
+%=====================================================================
+\section{Kiểm chứng mô hình}
+\begin{figure}[H]
+\centering\includegraphics[width=0.8\textwidth]{images/fig4_actual_pred_ts.png}
+\caption{Actual và Predicted trên tập test tại trạm 19 (Changchun Nanlou), trạm có WQI biến động mạnh nhất trong 40 trạm có nhiều tuần test nhất.}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.74\textwidth]{images/fig5_scatter.png}
+\caption{Actual và Predicted của mô hình tốt nhất cho từng chỉ số (đường đỏ: $y=x$).}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{minipage}{0.44\textwidth}\centering
+\begin{tabular}{lcc}
+\toprule
+Chỉ số & RMSE & R$^2$ \\ \midrule
+pH & 0,223 $\pm$ 0,010 & 0,834 $\pm$ 0,022 \\
+CODMn & 1,381 $\pm$ 0,431 & 0,860 $\pm$ 0,007 \\
+WQI & 6,619 $\pm$ 0,626 & 0,884 $\pm$ 0,020 \\ \bottomrule
+\end{tabular}
+\caption{Cross-validation theo thời gian (expanding window, 4 fold) với XGBoost (TB $\pm$ std).}
+\end{minipage}\hfill
+\begin{minipage}{0.53\textwidth}\centering
+\begin{tabular}{lccccc}
+\toprule
+Cửa sổ (tuần) & 4 & 8 & 12 & 24 & 52 \\ \midrule
+pH & \textbf{0,226} & 0,257 & 0,230 & 0,254 & 0,226 \\
+CODMn & \textbf{1,373} & 1,688 & 1,496 & 1,531 & 1,621 \\
+WQI & \textbf{6,380} & 9,208 & 6,572 & 6,630 & 8,041 \\ \bottomrule
+\end{tabular}
+\caption{RMSE trên validation của LSTM theo kích thước cửa sổ trượt.}
+\end{minipage}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Độ ổn định theo thời gian:} R$^2$ qua 4 fold dao động ít (WQI: 0,884 $\pm$ 0,020). RMSE nhìn chung giảm ở các fold sau, khi tập huấn luyện lớn dần.
+\item \textbf{Phân hạng:} khi xếp hạng WQI từ giá trị dự báo của GRU, 80,4\% trong 7.064 tuần trên tập test được xếp đúng hạng. Tỷ lệ xếp đúng theo hạng thực tế: Rất tốt 81\%, Tốt 84\%, Trung bình 78\%, Kém 67\%, Ô nhiễm nặng 71\%, Rất nặng 0\%. Hạng Rất nặng (76 tuần) không được xếp đúng tuần nào, vì mô hình dự báo cao hơn thực tế (trung bình 22,6 so với 7,7).
+\item \textbf{Cửa sổ trượt:} cửa sổ 4 tuần cho RMSE thấp nhất ở cả 3 chỉ số. Cửa sổ 52 tuần làm giảm 23\% số mẫu huấn luyện vì cần các đoạn dữ liệu liên tục dài. Bảng 3 dùng cửa sổ 12 tuần, nên chuyển sang cửa sổ 4 tuần là hướng cải thiện tiếp theo.
+\end{itemize}
+
+%=====================================================================
+\section{Tối ưu cấu hình Spark}
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.5\textwidth}\centering
+\includegraphics[width=\textwidth]{images/fig6_spark.png}
+\captionof{figure}{Thời gian chạy cùng một pipeline ETL (đọc, làm sạch, pivot, WQI, 3 phép tổng hợp), tính ở lần chạy thứ 2.}
+\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\small
+\begin{itemize}
+\item Mặc định (1 core, 200 partitions): 28,3\,s; tăng lên 2--8 luồng còn khoảng 20\,s.
+\item Dùng đủ core và giảm \texttt{shuffle.partitions} từ 200 xuống 8: 14,2\,s (nhanh hơn $\times$2,0). Với vài trăm nghìn dòng, 200 partition tạo quá nhiều task nhỏ, chi phí lập lịch lớn hơn phần tính toán.
+\item Thêm \texttt{cache()} cho DataFrame được dùng lại 3 lần (driver 8\,GB) nhanh nhất: \textbf{11,3\,s, nhanh hơn $\times$2,5}.
+\item Máy: i5-8300H, 8 luồng, 16\,GB RAM. Hai cấu hình Parquet cần Colab/Linux nên không có trong hình.
+\end{itemize}
+\end{minipage}
+\end{figure}
+
+%=====================================================================
+\section{Kết luận}
+Pipeline PySpark đã xử lý khoảng 670 nghìn dòng dữ liệu thô và dựng được chuỗi tuần đều nhau cho 149 trạm. WQI cho thấy chất lượng nước sông Trung Quốc cải thiện rõ trong giai đoạn 2007--2018; ô nhiễm còn lại chủ yếu do NH$_4$-N và DO ở các trạm miền Bắc. Về dự báo, \textbf{GRU tốt nhất cho WQI và pH} (R$^2$ 0,878 và 0,881), còn \textbf{XGBoost tốt nhất cho CODMn} (R$^2$ 0,862). Mốc Persistence rất khó vượt vì các chuỗi này thay đổi chậm giữa các tuần. Hướng cải thiện: dùng cửa sổ 4 tuần, biến đổi log cho CODMn và NH$_4$-N, và thêm đặc trưng từ các trạm lân cận trên cùng lưu vực.
+
+\end{document}
